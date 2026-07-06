@@ -197,19 +197,28 @@ img {
 }
 
 .main-header.scrolled {
-    padding: 10px 0;
     background: rgba(13, 13, 15, 0.95);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.main-header.scrolled .btn {
+    padding: 10px 22px;
+    font-size: 0.9rem;
 }
 
 .header-container {
     width: 90%;
     max-width: var(--container-max-width);
     margin: 0 auto;
-    height: 80px;
+    height: 70px; /* Sleeker default height */
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: var(--transition-smooth);
+}
+
+.main-header.scrolled .header-container {
+    height: 56px; /* Shrinks elegantly when scrolled */
 }
 
 .logo {
@@ -1499,13 +1508,14 @@ img {
 
 @media (max-width: 768px) {
     .main-header {
-        padding: 5px 0;
+        /* Stable paddingless mobile header */
     }
-    .header-container {
-        height: 70px;
+    .header-container,
+    .main-header.scrolled .header-container {
+        height: 56px; /* Stable sleek height on mobile */
     }
     .logo {
-        font-size: 1.4rem;
+        font-size: 1.35rem;
     }
     #btn-header-book {
         display: none;
@@ -1515,10 +1525,10 @@ img {
     }
     .nav-menu {
         position: fixed;
-        top: 70px;
+        top: 56px;
         left: 0;
         width: 100%;
-        height: calc(100vh - 70px);
+        height: calc(100vh - 56px);
         background: #0d0d0f;
         border-top: 1px solid var(--color-border-glass);
         padding: 40px;
