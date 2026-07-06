@@ -221,12 +221,36 @@ img {
     height: 56px; /* Shrinks elegantly when scrolled */
 }
 
-.logo {
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-family: var(--font-serif);
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: 700;
     color: var(--color-text-white);
     letter-spacing: 0.5px;
+}
+
+.logo-text {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 38px;
+    width: auto;
+    border-radius: 4px;
+    object-fit: contain;
+    transition: var(--transition-smooth);
+}
+
+.main-header.scrolled .logo-img {
+    height: 30px;
+}
+
+.main-header.scrolled .logo-wrapper {
+    font-size: 1.35rem;
 }
 
 .logo-accent {
@@ -429,12 +453,26 @@ img {
     box-shadow: var(--glow-rose);
 }
 
-.loader-logo {
+.loader-logo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.loader-logo-img {
+    height: 70px;
+    width: auto;
+    border-radius: 8px;
+    box-shadow: var(--shadow-glass);
+}
+
+.loader-logo-text {
     font-family: var(--font-serif);
     font-size: 2.2rem;
     font-weight: 700;
     color: var(--color-text-white);
-    margin-bottom: 12px;
 }
 
 .loader-status {
@@ -1143,13 +1181,27 @@ img {
     gap: 50px;
 }
 
-.footer-logo {
+.footer-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
     font-family: var(--font-serif);
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: 700;
     color: var(--color-text-white);
-    margin-bottom: 20px;
-    display: inline-block;
+    display: inline-flex;
+}
+
+.footer-logo-img {
+    height: 38px;
+    width: auto;
+    border-radius: 4px;
+}
+
+.footer-logo-text {
+    display: inline-flex;
+    align-items: center;
 }
 
 .footer-about {
@@ -1514,8 +1566,11 @@ img {
     .main-header.scrolled .header-container {
         height: 56px; /* Stable sleek height on mobile */
     }
-    .logo {
-        font-size: 1.35rem;
+    .logo-wrapper {
+        font-size: 1.25rem;
+    }
+    .logo-img {
+        height: 28px;
     }
     #btn-header-book {
         display: none;
