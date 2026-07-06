@@ -13,7 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = document.querySelectorAll('.hero-slide');
     const scrollIndicator = document.getElementById('scroll-indicator');
 
-    const totalFrames = 240;
+    // Dynamic viewport detection: mobile loads 300 frames, desktop loads 240
+    const isMobileViewport = window.innerWidth <= 768;
+    const totalFrames = isMobileViewport ? 300 : 240;
+    const framesFolder = isMobileViewport ? 'images/frames_mobile' : 'images/frames';
+
     const preloadedImages = [];
     let loadedCount = 0;
     let initialRenderDone = false;
@@ -25,11 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return s.substring(s.length - size);
     };
 
-    // Preload all 240 images
+    // Preload frames based on current device screen
     function preloadFrames() {
         for (let i = 1; i <= totalFrames; i++) {
             const img = new Image();
-            img.src = `images/frames/ezgif-frame-${pad(i, 3)}.jpg`;
+            img.src = `${framesFolder}/ezgif-frame-${pad(i, 3)}.jpg`;
             img.onload = () => {
                 loadedCount++;
                 const percentage = Math.round((loadedCount / totalFrames) * 100);
