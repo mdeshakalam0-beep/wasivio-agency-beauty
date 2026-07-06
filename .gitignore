@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Zip files
+*.zip
+
+# OS Files
+.DS_Store
+Thumbs.db
